@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Vending Machine</title>
+	<link rel="stylesheet" type="text/css" href="css/styles.css">
+	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+	<style>
+		.custom-modal-dialog {
+			max-width: 300px;
+
+		}
+
+		.modal-content {
+			border-radius: 8px;
+		}
+
+		.modal-header {
+			background-color: transparent;
+			border-bottom: none;
+			position: relative;
+		}
+
+		.close {
+			color: #acb0ad;
+			opacity: 0.8;
+			font-size: 1.5rem;
+			position: absolute;
+			top: 1px;
+			left: 175px;
+			font-size: 3rem;
+		}
+
+		.modal-body {
+			padding: 20px;
+			border-top: 1px solid #e0e0e0;
+			text-align: center;
+		}
+
+		.modal-footer {
+			display: none;
+		}
+
+		form {
+			
+			width: 65%;
+			
+			margin: 0 auto;
+			height: 300px;
+			border-radius: 10px;
+			border: 1px solid #ccc;
+			padding: 20px;
+			text-align: center;
+		}
+
+		.form-group label {
+			text-align: left;
+			display: block;
+		}
+
+		button {
+			width: 65%;
+			border-radius: 5px;
+		}
+	</style>
+</head>
+
+<header class="header">自動販売機</header>
+
+<body>
+	<div class="container">
+		<form id="purchaseForm" action="/purchase" method="post" th:if="${message == ''}">
+			<div class="form-group">
+				<label for="cash" style="text-align: left;">キャッシュ(JPY)</label>
+				<input type="number" id="cash" name="cash" th:value="${cash}" placeholder="Enter your cash" required style="text-align: left;">
+			</div>
+			<div class="form-group">
+				<label style="text-align: left;">飲み物</label>
+				<div class="row" style="margin-bottom: 10px;">
+					<!-- First Row -->
+					<div class="col-md-4">
+						<div class="input-group">
+							<div class="input-group-text">
+								<input type="radio" class="drink-radio" id="radio1" value="150" name="radio">
+							</div>
+							<input type="text" class="form-control" placeholder="Coco Cola(￥150)">
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="input-group">
+							<div class="input-group-text">
+								<input type="radio" class="drink-radio" id="radio2" value="100" name="radio"
+									style="margin-right: 10px;">
+							</div>
+							<input type="text" class="form-control" placeholder="Water(￥100)">
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="input-group">
+							<div class="input-group-text">
+								<input type="radio" class="drink-radio" id="radio3" value="200" name="radio"
+									style="margin-right: 10px;">
+							</div>
+							<input type="text" class="form-control" placeholder="Fanta(￥200)">
+						</div>
+					</div>
+				</div>
+				<!-- Second Row -->
+				<div class="row">
+					<div class="col-md-4">
+						<div class="input-group">
+							<div class="input-group-text">
+								<input type="radio" class="drink-radio" id="radio4" value="160" name="radio">
+							</div>
+							<input type="text" class="form-control" placeholder="Hot Coffee(￥160)">
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="input-group">
+							<div class="input-group-text">
+								<input type="radio" class="drink-radio" id="radio5" value="130" name="radio">
+							</div>
+							<input type="text" class="form-control" placeholder="Black Coffee(￥130)">
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="input-group">
+							<div class="input-group-text">
+								<input type="radio" class="drink-radio" id="radio6" value="170" name="radio">
+							</div>
+							<input type="text" class="form-control" placeholder="Pocari(￥170)">
+						</div>
+					</div>
+				</div>
+			</div>
+		</form>
+
+
+		<br>
+		<!-- Button to submit form and trigger modal -->
+		<button type="submit" form="purchaseForm" class="purchase-btn" th:if="${message == ''}"
+			id="purchaseButton">購入</button>
+
+		<!-- Modal Box -->
+		<div class="modal" id="messageModal" tabindex="-1" role="dialog" aria-modal="true">
+			<div class="modal-dialog modal-dialog-centered custom-modal-dialog" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="mx-auto" style="text-align: center;" id="modalHeader">Warning</h5>
+						<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+							<span aria-hidden="true">&times;</span>
+						</button>
+
+					</div>
+					<div class="modal-body" style="text-align: center;">
+						<p id="modalMessage"></p>
+						<span id="changeLabel">おつり:</span>
+						<span id="changeAmount"></span>
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+
+
+
+
+		<script>
+			$(document).ready(function () {
+				$('#purchaseForm').submit(function (event) {
+					event.preventDefault(); // Prevent form submission
+
+					// Get selected radio button value
+					var selectedRadio = $('input[name="radio"]:checked');
+					var selectedDrinkPrice = parseFloat(selectedRadio.val());
+
+					// Get entered cash amount
+					var enteredCash = parseFloat($('#cash').val());
+
+					// Calculate change
+					var change = enteredCash - selectedDrinkPrice;
+
+					// Get the modal elements
+					var modalHeader = $('#modalHeader');
+					var modalMessage = $('#modalMessage');
+					var changeLabel = $('#changeLabel');
+					var changeAmount = $('#changeAmount');
+
+					if (enteredCash < selectedDrinkPrice) {
+						// Show error message for insufficient cash
+						modalHeader.text('Warning');
+						modalMessage.text('Insufficient cash for buying drinks.');
+						changeLabel.hide();
+						changeAmount.hide();
+					} else {
+						// Show successful purchase message
+						modalHeader.text('ありがとう！');
+						modalMessage.text('');
+						changeLabel.show();
+						changeAmount.text(change.toFixed(2) + ' JPY');  // Display change with 2 decimal places
+						changeAmount.show();
+					}
+
+					// Show the modal
+					$('#messageModal').modal('show');
+				});
+
+				// Disable the purchase button initially
+				$('#purchaseButton').prop('disabled', true);
+
+				// Calculate the price of the cheapest drink
+				var cheapestDrinkPrice = Math.min(150, 100, 200, 160, 130, 170);
+
+				// Enable/disable the purchase button based on cash input
+				$('#cash').on('input', function () {
+					var enteredCash = parseFloat($(this).val());
+
+					// Calculate the price of each drink option
+					$('.drink-radio').each(function () {
+						var drinkPrice = parseFloat($(this).val());
+
+						if (enteredCash < drinkPrice) {
+							$(this).prop('disabled', true);
+						} else {
+							$(this).prop('disabled', false);
+						}
+					});
+
+					if (enteredCash < cheapestDrinkPrice) {
+						$('#purchaseButton').prop('disabled', true);
+					} else {
+						$('#purchaseButton').prop('disabled', false);
+					}
+				});
+			});
+
+
+		</script>
+
+
+
+
+
+	</div>
+</body>
+
+</html>

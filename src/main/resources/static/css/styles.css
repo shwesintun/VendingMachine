@@ -1,0 +1,107 @@
+body {
+	margin: 0;
+	padding: 0;
+}
+
+header {
+	text-align: center;
+	font-size: 30px;
+	padding: 20px;
+	background-color: #cde3fa;
+	color: #333;
+}
+
+.container {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	height: 100vh;
+	font-family: Arial, sans-serif;
+}
+
+
+.radio-group {
+	text-align: left;
+	display: block;
+}
+
+.row {
+	display: flex;
+	justify-content: space-between;
+	
+}
+
+.radio-box {
+	flex: 1; border : 1px solid #ccc;
+	border-radius: 4px;
+	padding: 10px;
+	margin-bottom: 10px;
+	margin-right:10px;
+	background-color: #d2d4d2;
+	border: 1px solid #ccc;
+	border: 1px solid #ccc;
+	
+}
+
+label {
+	display: block;
+	font-weight: bold;
+	text-align: left;
+}
+input[type="number"] {
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 4px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    width: 40%;
+    margin-right: 400px;
+    margin-bottom: 10px;
+    text-align: left; /* Align the content to the left */
+}
+
+input[type="text"] {
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 4px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    width: 20%;
+   
+    margin-bottom: 10px;
+    text-align: left; /* Align the content to the left */
+}
+input[type="radio"] {
+	margin-right: 5px;
+}
+
+button {
+	background-color: royalblue;
+	color: #fff;
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+	width: 700px;
+	padding: 8px;
+}
+
+button:hover {
+	background-color: #0078d4;
+}
+	button:active{
+  background-color: #005ea2; 
+	}
+	.message { 
+		margin-top : 15px;
+	font-weight: bold;
+	color: green;
+}
+
+.change {
+	font-weight: bold;
+	color: blue;
+}
+
